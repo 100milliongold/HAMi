@@ -1637,6 +1637,7 @@ func (plugin *NvidiaDevicePlugin) Allocate(ctx context.Context, reqs *kubeletdev
 						HostPath: cacheFileHostDirectory,
 						ReadOnly: false},
 				)
+				response.Mounts = appendVulkanLayerMounts(response.Mounts)
 				configureHostPIDLockParentMount(response)
 				configureHostPIDBroker(response)
 				if resolveLimitDelivery(current, plugin.schedulerConfig.LimitDelivery) == nvidia.LimitDeliveryFile {
